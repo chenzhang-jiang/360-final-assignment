@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>UNWIND - From chaos to calm</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <canvas id="space" aria-label="Interactive artwork"></canvas>
+
+        <header>
+            <button id="sound" aria-label="Toggle sound">Sound off</button>
+            <button id="help" aria-label="Show instructions">?</button>
+            <button id="skip" hidden>Skip</button>
+            <button id="pause" hidden>Pause</button>
+            <button id="restart" hidden>Restart</button>
+        </header>
+
+        <div id="intro">
+            <h1>UNWIND</h1>
+            <p>From chaos to calm.</p>
+            <button id="begin">Touch the window to begin.</button>
+        </div>
+
+        <button id="hint" aria-label="Dismiss instruction"></button>
+        <button id="driftNext" hidden>Paint your universe</button>
+
+        <div id="studio" hidden>
+            <button id="lines" aria-pressed="false">Connect stars: off</button>
+            <button id="clear">Clear</button>
+            <button id="save">Keep this moment</button>
+        </div>
+
+        <section id="archive" hidden>
+            <h2>Your little universe.</h2>
+            <div id="cards"></div>
+            <button id="return">Paint again</button>
+        </section>
+
+        <audio id="music" loop preload="auto" src="assets/ambient.wav"></audio>
+        <audio id="pop" preload="auto" src="assets/pop.wav"></audio>
+
+        <script src="script.js"></script>
+    </body>
+</html>

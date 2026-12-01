@@ -1,0 +1,211 @@
+* {
+    box-sizing: border-box;
+}
+html,body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #0b1028;
+    color: #fff5ff;
+    font-family: Arial,Helvetica,sans-serif;
+}
+canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+    cursor: crosshair;
+}
+button {
+    font: inherit;
+    color: inherit;
+    background: #151935a0;
+    border: 1px solid #c7bcf477;
+    padding: 9px 15px;
+    cursor: pointer;
+    border-radius: 24px;
+    transition: background .2s,opacity .8s;
+}
+button:hover,button:focus-visible,.selected {
+    background: #8d75c966;
+    outline: 1px solid #dcd2ff;
+}
+header {
+    position: fixed;
+    right: 18px;
+    top: 15px;
+    display: flex;
+    gap: 6px;
+    z-index: 5;
+    font-size: 12px;
+}
+header button {
+    padding: 7px 11px;
+}
+#intro {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    pointer-events: none;
+    text-shadow: 0 2px 20px #19103b;
+}
+#intro h1 {
+    font: normal clamp(46px,10vw,126px) Georgia,serif;
+    letter-spacing: .15em;
+    margin: 0;
+    text-indent: .15em;
+}
+#intro p {
+    font-size: clamp(12px,2vw,18px);
+    letter-spacing: .16em;
+    margin: 8px 0 28px;
+}
+#begin {
+    pointer-events: auto;
+    background: #17112e80;
+    white-space: nowrap;
+}
+#hint {
+    position: fixed;
+    z-index: 3;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    max-width: 96vw;
+    white-space: nowrap;
+    font: normal clamp(11px,2.25vw,24px) Georgia,serif;
+    letter-spacing: .02em;
+    padding: 15px 25px;
+    background: #a795df55;
+    border: 1px solid #e3d6ffb0;
+    box-shadow: inset 0 1px 5px #ffffff40,0 0 30px #a98df733;
+    opacity: 0;
+    pointer-events: none;
+}
+#hint.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+#pressure,#studio {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(92%,560px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: 12px;
+}
+input[type=range] {
+    flex: 1;
+    min-width: 40px;
+    accent-color: #c7a5ef;
+}
+#studio {
+    width: min(96%,700px);
+    flex-wrap: wrap;
+    gap: 8px;
+}
+#studio .brushes {
+    display: flex;
+    gap: 6px;
+}
+#archive {
+    position: fixed;
+    inset: 65px 0 0;
+    overflow: auto;
+    background: #10132eea;
+    padding: 4vh 5vw;
+    text-align: center;
+}
+#archive h2 {
+    font: normal clamp(25px,5vw,55px) Georgia;
+    margin: 12px 0 25px;
+}
+#cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 22px;
+    margin-bottom: 24px;
+}
+.artcard {
+    background: #eee9f2;
+    color: #20223e;
+    padding: 12px;
+    width: min(370px,100%);
+    text-align: left;
+}
+.artcard img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.artcard p {
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+.artcard a {
+    color: #343659;
+    font-size: 12px;
+}
+[hidden] {
+    display: none!important;
+}
+@media(max-width:600px) {
+    header {
+        right: 8px;
+        top: 8px;
+        gap: 4px;
+    }
+    header button {
+        font-size: 10px;
+        padding: 7px;
+    }
+    #hint {
+        padding: 12px 13px;
+        font-size: clamp(10px,3.1vw,16px);
+    }
+    #studio button {
+        padding: 8px 10px;
+    }
+    #pressure,#studio {
+        bottom: 15px;
+    }
+}
+@media(prefers-reduced-motion:reduce) {
+    * {
+        transition: none!important;
+    }
+}
+#driftNext {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #a795df55;
+    border-color: #e3d6ffb0;
+    white-space: nowrap;
+    z-index: 4;
+}
+#studio {
+    width: auto;
+    max-width: 96vw;
+}
+#studio button {
+    white-space: nowrap;
+}
+#hint {
+    transition: opacity .45s;
+}
+#driftNext[hidden] {
+    display: none;
+}
